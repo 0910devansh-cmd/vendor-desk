@@ -1,0 +1,55 @@
+<div class="wrap pad how">
+<h1>How a vendor is checked</h1>
+<p class="lead">From the form to the decision: what a vendor gives, how we know that it is right, where each thing happens, and which tools do it.</p>
+
+<h2>What a vendor gives, and in which format</h2>
+<p class="mut">The vendor fills in the page <a href="/apply" target="_blank" rel="noopener">Form for vendors</a> or sends a mail with the documents. PDF or photo, up to 8 files of 15 MB. The form asks only for what this kind of vendor needs.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>What</th><th>Standard format</th><th>Who</th><th>How we check that it is right</th></tr></thead><tbody>
+<tr><td data-l="What"><b>GSTIN</b></td><td data-l="Format">15 characters: 2 for the state, 10 for the PAN, 2 for the entity, 1 check character<br><span class="mono">29 AAHCB4821K 1Z G</span></td><td data-l="Who">India</td><td data-l="Check">We calculate the check character. The state must fit the address. Then the GST register: is it active, and under which name?</td></tr>
+<tr><td data-l="What"><b>PAN</b></td><td data-l="Format">10 characters. The 4th letter says the type: C company, P person, F firm<br><span class="mono">AAH<u>C</u>B4821K</span></td><td data-l="Who">India. It is inside the GSTIN, so the card is optional. Without GST registration, the PAN and its card are enough, and a person confirms it</td><td data-l="Check">The type must fit the form. Card, company certificate and GSTIN must show the same PAN. Then the provider: is it valid, and whose is it?</td></tr>
+<tr><td data-l="What"><b>GST certificate</b></td><td data-l="Format">Form GST REG-06</td><td data-l="Who">India</td><td data-l="Check">We read GSTIN, legal name, trade name, type and address, and compare them with the form</td></tr>
+<tr><td data-l="What"><b>Bank account</b></td><td data-l="Format">Account number and IFSC code (4 letters, a zero, 6 characters), or IBAN</td><td data-l="Who">Everybody</td><td data-l="Check">IBAN check digits or IFSC format. Then the bank: does the account exist, and under which name?</td></tr>
+<tr><td data-l="What"><b>Cancelled cheque or bank letter</b></td><td data-l="Format">Shows holder, account number and bank code</td><td data-l="Who">Everybody</td><td data-l="Check">It must match the form and the answer of the bank. A letter may be 90 days old at most</td></tr>
+<tr><td data-l="What"><b>Certificate of incorporation</b></td><td data-l="Format">From the company register. In India with a CIN of 21 characters</td><td data-l="Who">Companies</td><td data-l="Check">Same company name, same PAN as in the GSTIN</td></tr>
+<tr><td data-l="What"><b>Insurance certificate</b></td><td data-l="Format">Public liability</td><td data-l="Who">Only for work at our sites</td><td data-l="Check">Same name, valid today</td></tr>
+<tr><td data-l="What"><b>Tax number abroad</b></td><td data-l="Format">UK: GB and 9 digits. Germany: DE and 9 digits. USA: EIN with 9 digits</td><td data-l="Who">Vendors from these countries</td><td data-l="Check">Check digits, then the VAT register. For the USA no register is connected, so a person looks</td></tr>
+<tr><td data-l="What"><b>Aadhaar</b></td><td data-l="Format">Not asked</td><td data-l="Who">Nobody</td><td data-l="Check">A business is identified by PAN, GSTIN and bank account. If somebody sends an Aadhaar card, it is recognised and deleted at once</td></tr>
+</tbody></table></div>
+
+<h2>Seven questions show if a vendor is legitimate</h2>
+<ol class="seven">
+<li><b>Is everything there?</b><span>All fields, and the documents that this kind of vendor needs.</span></li>
+<li><b>Is each file what it claims to be?</b><span>The text inside decides, never the file name. A quotation called bank_letter.pdf is found.</span></li>
+<li><b>Can these numbers exist?</b><span>Check digits catch typing mistakes and invented numbers, before we pay for any check.</span></li>
+<li><b>Do the tax office and the bank confirm it?</b><span>A document can be forged. The source cannot. If the bank names another holder than the letter, the case stops.</span></li>
+<li><b>Do form and documents tell one story?</b><span>Names, numbers and dates are compared with each other. “Pvt Ltd” and “Private Limited” count as the same.</span></li>
+<li><b>Do we know something like this already?</b><span>Same tax number with a new bank account, an account of another vendor, a look-alike e-mail domain, a name on the watch list.</span></li>
+<li><b>Does it need judgement?</b><span>Then a person decides and writes down the reason. A number that nobody could confirm is never approved by itself.</span></li>
+</ol>
+
+<h2>What happens where</h2>
+<ol class="way">
+<li><i class="b">Browser</i><div><b>The form</b><p>The vendor types and attaches. Nothing is decided here.</p></div><span>HTML, CSS, JavaScript</span></li>
+<li><i class="s">Our server</i><div><b>Receive and store</b><p>The server looks at the first bytes of each file: only real PDFs and pictures pass. It stores everything first, then gives a case number and a private link.</p></div><span>Node.js, database</span></li>
+<li><i class="s">Our server</i><div><b>Queue</b><p>The case waits for a free worker. Eight run at the same time. What fails is tried again.</p></div><span>Table in the database</span></li>
+<li><i class="s">Our server</i><div><b>Read the documents</b><p>Text comes straight out of a PDF. Scans and photos go through OCR. In this demo no document leaves our server.</p></div><span>pdf.js, Tesseract OCR</span></li>
+<li><i class="s">Our server</i><div><b>Test the numbers</b><p>Check digits and formats of tax number, PAN and bank account.</p></div><span>Our own rules</span></li>
+<li><i class="o">Outside</i><div><b>Ask the source</b><p>PAN, GSTIN and bank account through a verification provider, EU VAT numbers through the register of the European Commission. Only the numbers are sent, not the documents.</p></div><span>Provider API. In this demo: a stand-in register</span></li>
+<li><i class="s">Our server</i><div><b>Compare and decide</b><p>More than 20 rules in a fixed order. Each one leaves a finding with a reason.</p></div><span>Our own rules</span></li>
+<li><i class="b">Browser</i><div><b>Answer</b><p>The vendor gets one message and a private page. The team sees every step, the cases and the KPIs.</p></div><span>Live from the server</span></li>
+</ol>
+
+<h2>Models and tools</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Job</th><th>What does it</th><th>AI?</th><th>Why this one</th></tr></thead><tbody>
+<tr><td data-l="Job"><b>Text in PDFs</b></td><td data-l="Tool">pdf.js</td><td data-l="AI?">No</td><td data-l="Why">Exact and fast, about 10 ms a document</td></tr>
+<tr><td data-l="Job"><b>Scans and photos</b></td><td data-l="Tool">Tesseract OCR with its English neural network model</td><td data-l="AI?">Yes, for reading</td><td data-l="Why">Runs on our own server, costs nothing, and says how sure it is. Below 55% the document counts as not readable</td></tr>
+<tr><td data-l="Job"><b>Unknown layouts</b></td><td data-l="Tool">Gemini Flash or Claude Haiku, with a key</td><td data-l="AI?">Yes, for reading</td><td data-l="Why">Last resort, switched off in this demo. A person confirms a bank document that AI has read</td></tr>
+<tr><td data-l="Job"><b>Comparing names</b></td><td data-l="Tool">Word by word text similarity (Jaro-Winkler)</td><td data-l="AI?">No</td><td data-l="Why">From a 92% match it is the same name, from 75% a person looks</td></tr>
+<tr><td data-l="Job"><b>Decision</b></td><td data-l="Tool">Fixed rules, see the page Rules</td><td data-l="AI?">No</td><td data-l="Why">Same input, same result, and every result has a reason</td></tr>
+<tr><td data-l="Job"><b>Backend</b></td><td data-l="Tool">Node.js 22, without a framework</td><td data-l="AI?">No</td><td data-l="Why">One program for web server, queue and workers</td></tr>
+<tr><td data-l="Job"><b>Database</b></td><td data-l="Tool">SQLite here, Postgres for daily use</td><td data-l="AI?">No</td><td data-l="Why">The same code and the same tests on both</td></tr>
+</tbody></table></div>
+
+<h2>What is real in this demo, and what is not</h2>
+<div class="two" style="padding-bottom:0"><div><p><b>Real:</b> form, e-mail and API intake, queue, reading, OCR, all rules, decisions, the vendor's page, database and KPIs.</p></div><div><p><b>Stand-in:</b> the tax offices and banks. They answer with invented records through the same interface as the real service. Mails are written, not sent.</p></div></div>
+</div>

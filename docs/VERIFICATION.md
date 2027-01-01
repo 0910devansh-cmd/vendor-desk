@@ -16,6 +16,10 @@ Three levels, from free to paid. A later level is asked only if the earlier one 
 - If the vendor sends a photo of the PAN card, OCR reads it. The number has to be the PAN inside the GSTIN, and the name has to match.
 - The provider then says whether the PAN is valid and the GSTIN active, and under which name.
 
+## Documents it knows
+
+GST certificate (Form GST REG-06), certificate of incorporation with CIN, cancelled cheque or bank letter, PAN card, VAT certificates, insurance certificate. An Aadhaar card is recognised and deleted at once.
+
 ## Bank account
 
 A letter can be forged, so the letter is not enough. The provider asks the bank for the name on the account (name check, with or without a 1 rupee transfer). This name is compared with the letter:
@@ -32,6 +36,7 @@ For IBAN accounts the same question goes to the payee check of the bank.
 | --- | --- | --- |
 | PAN, GSTIN, Indian bank account | Cashfree Verification Suite: `/pan`, `/gstin`, `/bank-account/sync` | `CASHFREE_CLIENT_ID`, `CASHFREE_CLIENT_SECRET`, `CASHFREE_ENV` |
 | VAT in the EU | VIES of the European Commission, free | `VIES_LIVE=1` |
+| UK VAT | HMRC, so far only in the demo register. Live, a person looks | – |
 | IBAN accounts | Payee check of your bank | `PAYEE_BASE`, `PAYEE_TOKEN` |
 
 Without keys the demo register answers (`server/demo-register.js`). It has invented records and the same interface. The adapters are written after the public documentation of the providers and tested against the demo register. Before going live, run them once against the test environment of the provider. Cashfree also wants the address of the server on its allow list.

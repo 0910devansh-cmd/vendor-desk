@@ -54,6 +54,8 @@ Also prepared: a sole proprietor whose account is in the owner's name, and a ban
 
 ## The questions a company asks
 
+**What does a vendor give, how do we know it is right, and where does each thing happen?** One page answers it: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md), in the app under "How it works".
+
 **Can it take 10,000 documents a day?** Yes. In the load test one machine with 2 processor cores took 102 seconds for 9,995 documents from 3,425 vendors. Every one of the 3,425 decisions was the expected one. Details and the real bottlenecks: [docs/SCALE.md](docs/SCALE.md).
 
 **How are documents read?** First the text inside the PDF (about 10 ms), then OCR on our own server for photos and scans (about 1 second a page), then AI if a key is set. What nobody can read is asked for again. Nothing is guessed.
@@ -79,7 +81,7 @@ E-mail arrives at `/api/intake/email` in the inbound format of Postmark. The doc
 ## Tests
 
 ```bash
-npm test                 # 40 tests, the whole process once on SQLite and once on Postgres
+npm test                 # 45 tests, the whole process once on SQLite and once on Postgres
 npm run load -- 10000    # 10,000 real PDFs over HTTP, every result checked
 npm run samples          # writes the sample documents to samples/
 ```
@@ -88,6 +90,8 @@ npm run samples          # writes the sample documents to samples/
 
 - All vendors, banks and documents are invented. Every sample document is marked as a sample.
 - In the demo, a stand-in register answers for the tax offices and banks. It speaks the same interface as the real services, so a key switches the real ones on. The live services themselves were not called, because that needs a contract.
+- Aadhaar is not asked. If somebody sends a card, it is recognised and deleted at once, and no number is read from it.
+- An Indian vendor without GST registration gives the PAN and its card instead. The PAN is verified, and a person confirms the case.
 - OCR reads printed English. Handwriting and other scripts go to AI or back to the vendor.
 - Documents are kept in the database. Above some 100,000 documents they belong in object storage.
 - One password protects the desk (`DESK_PASSWORD`). Single sign-on and roles are not built.
