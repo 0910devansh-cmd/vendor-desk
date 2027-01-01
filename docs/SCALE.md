@@ -2,7 +2,7 @@
 
 ## Measured
 
-`npm run load -- 10000` sends real PDFs over HTTP and compares every decision with the expected one. Result of 1 January 2027 on one machine with 2 processor cores, SQLite, 3% of the vendors with a scan instead of a PDF ([raw numbers](load-test.json)):
+`npm run load -- 10000` sends real PDFs over HTTP and compares every decision with the expected one. Result of 1 January 2027 on one machine with 2 processor cores, two readers and two OCR workers, SQLite, 3% of the vendors with a scan instead of a PDF ([raw numbers](load-test.json)):
 
 | | |
 | --- | --- |
@@ -19,7 +19,7 @@ The verification answers came from the stand-in register inside the same machine
 
 ## If everything is a scan
 
-OCR needs about 1 second a page and worker. 10,000 scanned pages are then about 10,000 seconds of work, or 1 hour and 25 minutes with two OCR workers. More workers: `OCR_WORKERS=4`.
+OCR needs about 1 second a page and worker. 10,000 scanned pages are then about 10,000 seconds of work: under 3 hours with one OCR worker, about 42 minutes with four (`OCR_WORKERS=4`, needs 4 cores).
 
 ## What really becomes tight
 
