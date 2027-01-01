@@ -111,3 +111,7 @@ web/                 desk, vendor form, vendor page
 ```
 
 How to put it online in five minutes: [docs/DEPLOY.md](docs/DEPLOY.md).
+
+## License
+
+Open source under the [MIT License](LICENSE). The libraries it uses are open source too: pdf.js and Tesseract.js (Apache 2.0), node-postgres, Nodemailer and @napi-rs/canvas (MIT or MIT-0).
