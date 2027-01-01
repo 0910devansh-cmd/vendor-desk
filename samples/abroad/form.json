@@ -1,0 +1,15 @@
+{
+  "legalName": "Lindqvist Antriebstechnik GmbH",
+  "tradeName": "",
+  "country": "DE",
+  "entity": "company",
+  "taxId": "DE298417350",
+  "address": "Industriestrasse 41, 44147 Dortmund",
+  "contact": "Petra Lindqvist",
+  "email": "finance@lindqvist-antriebe.de",
+  "holder": "Lindqvist Antriebstechnik GmbH",
+  "account": "LT12 1000 0111 0100 1000",
+  "bankCode": "PAYBLT22",
+  "spend": 120000,
+  "onsite": false
+}

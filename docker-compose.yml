@@ -1,0 +1,18 @@
+# docker compose up: the app with a real Postgres, as in production
+services:
+  app:
+    build: .
+    ports: ["8080:8080"]
+    environment:
+      DATABASE_URL: postgres://vendor:${POSTGRES_PASSWORD:-only-for-local-use}@db:5432/vendor?sslmode=disable
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: vendor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-only-for-local-use}
+      POSTGRES_DB: vendor
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "vendor"], interval: 3s, retries: 20 }
+volumes: { pg: {} }

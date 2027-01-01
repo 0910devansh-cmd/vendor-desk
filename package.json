@@ -1,0 +1,29 @@
+{
+  "name": "vendor-desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vendor onboarding from submission to decision: intake, OCR, verification at the source, rules, vendor replies, dashboard and KPIs",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --no-warnings server/index.js",
+    "dev": "node --no-warnings --watch server/index.js",
+    "test": "node --no-warnings --test tests/*.test.js",
+    "load": "node --no-warnings scripts/load.js",
+    "samples": "node --no-warnings scripts/make-samples.js"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.100",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "nodemailer": "^11.4.1",
+    "pdfjs-dist": "^4.10.38",
+    "pg": "^8.23.1",
+    "tesseract.js": "^6.0.1"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4"
+  }
+}

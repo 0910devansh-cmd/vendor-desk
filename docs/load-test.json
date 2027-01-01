@@ -1,0 +1,30 @@
+{
+  "date": "2027-01-01",
+  "cores": 2,
+  "vendors": 3425,
+  "documents": 9995,
+  "seconds": 102,
+  "documentsPerMinute": 5879,
+  "hoursFor10000": 0.03,
+  "read": {
+    "ocr": [
+      105,
+      5099
+    ],
+    "text": [
+      9890,
+      58
+    ]
+  },
+  "waitAndWorkMs": {
+    "median": 11162,
+    "p95": 16237
+  },
+  "workMs": {
+    "median": 63,
+    "p95": 264
+  },
+  "wrongResults": 0,
+  "failedJobs": 0,
+  "databaseMB": 92.1
+}
